@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber | Business explainer storyboard</title>
+<style>
+  :root { font-family: Inter, "Segoe UI", sans-serif; }
+  body { margin: 0; }
+  main { max-width: 900px; margin: auto; color: var(--foreground, #182538); }
+  article { max-width: 630px; margin: 0 auto 22px; }
+  .review { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 7px; font-size: 13px; font-weight: 650; }
+  .review time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .frame {
+    --navy: #091a32; --panel: #122947; --white: #f8fbff; --orange: #ffab60;
+    --ice: #b8cee9; --mint: #81e0cc;
+    box-sizing: border-box; isolation: isolate; position: relative; overflow: hidden;
+    container-type: inline-size; aspect-ratio: 16 / 9; border-radius: 10px;
+    color: var(--white); background:
+      radial-gradient(ellipse at 90% 0%, #1c3d64 0%, transparent 50%), var(--navy);
+  }
+  .frame::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .27;
+    background-image: linear-gradient(#4973a355 1px, transparent 1px), linear-gradient(90deg, #4973a355 1px, transparent 1px);
+    background-size: 8% 14%; mask-image: linear-gradient(125deg, transparent 25%, #000 90%); }
+  .layout { position: absolute; inset: 9% 7%; display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw; }
+  h2, p, figure { margin: 0; }
+  h2 { max-width: 100%; font-size: 6.4cqw; line-height: 1.01; letter-spacing: -.045em; text-wrap: balance; }
+  .orange, .number { color: var(--orange); }
+  .mint { color: var(--mint); }
+  .eyebrow { color: var(--ice); font-size: max(10px, 2.1cqw); line-height: 1.12; font-weight: 700; }
+  .small { color: var(--ice); font-size: max(10px, 2.45cqw); line-height: 1.16; }
+  .label { font-size: max(10px, 2.8cqw); line-height: 1.15; font-weight: 650; }
+  .number { display: block; font-weight: 780; font-size: 8cqw; line-height: .97; letter-spacing: -.065em; white-space: nowrap; }
+  .note { font-size: max(10px, 2.13cqw); line-height: 1.12; color: var(--ice); }
+  .vo { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+  .vo strong { margin-right: 5px; }
+  .cover h2 { font-size: 10.7cqw; max-width: 66%; }
+  .cover p { font-size: 3.2cqw; color: var(--ice); font-weight: 600; }
+  .route { position: absolute; width: 49%; height: 68%; right: 0; top: 11%; z-index: -1; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw; }
+  .steps > div, .metric { display: grid; align-content: start; gap: 1.1cqw; border-top: 2px solid var(--orange); padding-top: 2cqw; }
+  .steps > div:nth-child(2), .metric:nth-child(2) { border-color: var(--mint); }
+  .steps > div:nth-child(3), .metric:nth-child(3) { border-color: var(--ice); }
+  .bars { display: grid; gap: 2cqw; }
+  .bars .row { display: grid; grid-template-columns: 26% 1fr 15%; align-items: center; column-gap: 2cqw; }
+  .track { height: 2.15cqw; background: #233d5d; border-radius: 2px; }
+  .bar { display: block; height: 100%; border-radius: inherit; }
+  .bars b { white-space: nowrap; text-align: right; font-size: max(10px, 2.65cqw); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: center; }
+  .split .number { font-size: 9.5cqw; }
+  .places { display: grid; gap: 1.3cqw; border-left: 2px solid var(--mint); padding-left: 2.5cqw; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.3cqw; }
+  .meter { display: grid; gap: 1.4cqw; }
+  .meter .track { height: 3cqw; }
+  .loop { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 2cqw; align-items: center; }
+  .loop span:not(.arrow) { display: grid; place-items: center; min-height: 11cqw; text-align: center; background: var(--panel); padding: .6cqw; border-bottom: 2px solid var(--orange); }
+  .arrow { color: var(--mint); font-size: 4cqw; }
+  .close h2 { font-size: 8.3cqw; max-width: 85%; }
+  .close .tagline { color: var(--mint); font-size: 3.7cqw; font-weight: 650; }
+  footer { max-width: 630px; margin: 0 auto 14px; font-size: 12px; line-height: 1.5; }
+  footer a { color: inherit; }
+</style>
+<main aria-label="Uber business explainer, eight-scene storyboard">
+  <!-- PART ONE -->
+  <article>
+    <div class="review"><span>01 · Opening</span><time>0:00–0:10</time></div>
+    <div class="frame cover">
+      <svg class="route" viewBox="0 0 260 200" fill="none" aria-hidden="true">
+        <path d="M18 189H83V141H143V86H215V28H256" stroke="#ffab60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M94 15V65H143V86M143 141H223V174H259" stroke="#81e0cc" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="143" cy="86" r="9" fill="#091a32" stroke="#ffab60" stroke-width="4"/>
+        <circle cx="223" cy="174" r="5" fill="#81e0cc"/>
+        <circle cx="94" cy="15" r="5" fill="#81e0cc"/>
+      </svg>
+      <div class="layout">
+        <span class="eyebrow">A BUFFETT-STYLE BUSINESS EXPLAINER</span>
+        <h2>How Uber<br><span class="orange">makes money</span></h2>
+        <p>Rides · Delivery · Freight</p>
+      </div>
+    </div>
+    <p class="vo"><strong>Narration</strong> Uber built a business around finding someone nearby who can move a person, a meal, or a shipment. It gets paid for making that match work.</p>
+  </article>
+  <article>
+    <div class="review"><span>02 · What Uber sells</span><time>0:10–0:26</time></div>
+    <div class="frame"><div class="layout">
+      <h2>Three marketplaces.<br><span class="orange">One job: make the match.</span></h2>
+      <div class="steps">
+        <div><span class="label">Rides</span><span class="small">Riders ↔ Drivers</span></div>
+        <div><span class="label">Delivery</span><span class="small">Shoppers ↔ Stores<br>and couriers</span></div>
+        <div><span class="label">Freight</span><span class="small">Shippers ↔ Carriers</span></div>
+      </div>
+      <p class="note">Service fees · Merchant commissions · Freight charges</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> For rides, Uber sets or quotes the price, finds a driver, and handles payment. Uber Eats connects customers with stores and couriers. Freight connects shippers with trucking companies. Driver and courier pay, insurance, and incentives are major costs.</p>
+  </article>
+  <article>
+    <div class="review"><span>03 · Where the money goes</span><time>0:26–0:40</time></div>
+    <div class="frame"><div class="layout">
+      <h2>Bookings, sales<br>and <span class="orange">operating profit</span></h2>
+      <figure class="bars" aria-label="In 2025, gross bookings were 193.5 billion dollars, revenue was 52 billion and operating profit was 5.6 billion">
+        <div class="row"><span class="small">Gross bookings</span><span class="track"><span class="bar" style="width:100%;background:var(--ice)"></span></span><b>$193.5B</b></div>
+        <div class="row"><span class="small">Revenue</span><span class="track"><span class="bar" style="width:26.87%;background:var(--mint)"></span></span><b>$52.0B</b></div>
+        <div class="row"><span class="small">Operating profit</span><span class="track"><span class="bar" style="width:2.89%;background:var(--orange)"></span></span><b>$5.6B</b></div>
+      </figure>
+      <p class="note">FY 2025 · USD · Uber annual report</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> In 2025, almost 194 billion dollars was booked through Uber. Uber recorded 52 billion in sales. After operating expenses, it earned about 5.6 billion in operating profit.</p>
+  </article>
+  <article>
+    <div class="review"><span>04 · Where Uber operates</span><time>0:40–0:55</time></div>
+    <div class="frame"><div class="layout">
+      <h2>Global reach.<br><span class="orange">A different network in every city.</span></h2>
+      <div class="split">
+        <div><strong class="number">15,000+</strong><span class="label">cities and metro areas</span></div>
+        <div class="places"><span class="small">U.S. and Canada · Brazil</span><span class="small">U.K. · South Africa</span><span class="small">India · Japan · Australia</span></div>
+      </div>
+      <p class="note">75+ markets · Services vary by location · Sept. 2026 footprint</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> Uber reaches more than fifteen thousand cities and metro areas. The U.S. and Canada accounted for about half of 2025 sales. The service you can book depends on the city you’re in.</p>
+  </article>
+  <!-- PART TWO -->
+  <article>
+    <div class="review"><span>05 · Usage and growth</span><time>0:55–1:10</time></div>
+    <div class="frame"><div class="layout">
+      <h2>More customers.<br><span class="orange">More rides and orders.</span></h2>
+      <div class="metrics">
+        <div class="metric"><strong class="number">215M</strong><span class="label">monthly active customers</span></div>
+        <div class="metric"><strong class="number mint">6.3</strong><span class="label">rides or orders per active customer per month</span></div>
+        <div class="metric"><strong class="number">+16%</strong><span class="label">rides and orders year over year</span></div>
+      </div>
+      <p class="note">Q3 2026 · 4.1 billion rides and delivery orders in the quarter</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> By the third quarter of 2026, 215 million people were using Uber each month. They averaged just over six rides or orders a month. Total rides and orders grew sixteen percent, mainly because more people used Uber.</p>
+  </article>
+  <article>
+    <div class="review"><span>06 · Market opportunity and moat</span><time>1:10–1:36</time></div>
+    <div class="frame"><div class="layout">
+      <h2>Room to grow.<br><span class="orange">A local edge.</span></h2>
+      <figure class="meter" aria-label="Uber management estimates around ten percent monthly adoption in its top ten markets">
+        <span class="label"><span class="orange">≈10%</span> monthly adoption in Uber’s top 10 markets</span>
+        <span class="track"><span class="bar" style="width:10%;background:var(--orange)"></span></span>
+      </figure>
+      <div class="loop label">
+        <span>More drivers</span><span class="arrow" aria-hidden="true">›</span><span>Shorter waits</span><span class="arrow" aria-hidden="true">›</span><span>More riders</span>
+      </div>
+      <p class="note">2019 IPO estimate: $5.7T in personal transport, including private cars and public transit.</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> Uber once put the transport opportunity at 5.7 trillion dollars, including private cars and public transit. In its top markets, about one in ten people use Uber monthly. Nearby drivers can mean shorter waits. Uber One encourages repeat use across rides and delivery, while riders can still compare prices across apps.</p>
+  </article>
+  <article>
+    <div class="review"><span>07 · Management and capital allocation</span><time>1:36–1:55</time></div>
+    <div class="frame"><div class="layout">
+      <div><p class="eyebrow">DARA KHOSROWSHAHI · CEO SINCE 2017</p><h2>Where does management <span class="orange">put the cash?</span></h2></div>
+      <div class="split">
+        <div><strong class="number">$4.3B</strong><span class="label">Uber share buybacks</span><p class="note">First nine months of 2026</p></div>
+        <div><strong class="number">$14.8B</strong><span class="label">Delivery Hero offer valuation</span><p class="note">Implied equity value · Pending deal</p></div>
+      </div>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> Dara Khosrowshahi led Uber from operating losses to billions in operating profit. Now the test is how he and CFO Balaji Krishnamurthy use the cash. Uber is buying back shares and has made a large offer for Delivery Hero. The price paid matters in both cases.</p>
+  </article>
+  <article>
+    <div class="review"><span>08 · The Buffett question</span><time>1:55–2:07</time></div>
+    <div class="frame close"><div class="layout">
+      <span class="eyebrow">THE OWNER’S QUESTION</span>
+      <h2>Can more trips mean <span class="orange">more cash per share?</span></h2>
+      <p class="tagline">Service quality · Costs · Reinvestment</p>
+    </div></div>
+    <p class="vo"><strong>Narration</strong> The Buffett test is whether a busier Uber can serve customers well, pay drivers enough to stay, and leave more cash for each share after investing in the business.</p>
+  </article>
+  <!-- SOURCES -->
+  <footer><a href="https://www.sec.gov/Archives/edgar/data/1543151/000119312519120759/d647752ds1a.htm">2019 IPO filing (market-size estimate)</a></footer>
+  <footer>Sources · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm">FY 2025 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">Q3 2026 earnings</a> · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm">Q3 2026 10-Q</a> · <a href="https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf#page=7">Q3 earnings call</a> · <a href="https://www.uber.com/gb/en/r/cities/">City directory</a> · <a href="https://investor.uber.com/home/default.aspx?facet=app&mode=light">Market footprint</a> · <a href="https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Acquisition-Offer-for-Delivery-Hero/">Delivery Hero offer</a> · <a href="https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Secures-Approximately-87-of-Delivery-Hero-Shares-Following-End-of-Additional-Acceptance-Period/">Tender results</a></footer>
+</main>
+</html>

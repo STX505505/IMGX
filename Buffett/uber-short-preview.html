@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber | Vertical edit preview</title>
+<style>
+  :root { font: 15px/1.4 "Segoe UI", sans-serif; }
+  body { margin:0; color:var(--foreground,#19293a); }
+  main { width:min(100%, 354px); margin:auto; }
+  .screen { aspect-ratio:9/16; position:relative; overflow:hidden; border-radius:13px; isolation:isolate; container-type:inline-size; color:#f9f6ef; background:#07182d; }
+  .shot { height:100%; position:relative; isolation:isolate; background:radial-gradient(ellipse at 40% 39%,#1a3754,#07182d 73%); }
+  .shot::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.18; background:repeating-linear-gradient(138deg,transparent 0 2px,#01102570 2px 3px); }
+  .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; animation:push 9s ease-out both; }
+  .shade { position:absolute; inset:0; z-index:0; background:linear-gradient(#07182db8,transparent 42%,transparent 67%,#07182def); }
+  .hero { position:absolute; inset:10% 8% 28%; display:grid; align-content:center; justify-items:center; text-align:center; }
+  .top { position:absolute; z-index:2; inset:7% 7% auto; font:700 13cqw/.92 Georgia,serif; text-wrap:balance; text-shadow:0 2px 18px #07182d; }
+  .headline { margin:.12em 0; font:700 13cqw/.93 Georgia,serif; letter-spacing:-.045em; text-wrap:balance; }
+  .orange { color:#ffad66; }
+  .mint { color:#96e2cf; }
+  .unit { font-size:4.2cqw; font-weight:700; color:#d6e4f2; }
+  .small { font-size:3.65cqw; font-weight:650; color:#b8cfe3; }
+  .large { font-size:21cqw; font-weight:800; letter-spacing:-.075em; line-height:.97; white-space:nowrap; }
+  .caption { position:absolute; z-index:3; left:8%; right:8%; bottom:9%; min-height:2.7em; display:grid; place-items:center; text-align:center; }
+  .caption b { display:inline; padding:.26em .42em; background:#030a15ed; color:#fff; font-size:4.85cqw; line-height:1.38; border-radius:4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .paper { display:grid; align-content:center; gap:3.1cqw; width:74%; padding:5cqw; box-sizing:border-box; min-height:48cqw; color:#172538;
+    background:repeating-linear-gradient(0deg,#eee5d4 0 2px,#f5eddf 2px 4px); box-shadow:0 1.4cqw 5cqw #0008; transform:rotate(-5deg); clip-path:polygon(0 2%,5% 0,10% 2%,15% 0,20% 2%,25% 0,30% 2%,35% 0,40% 2%,45% 0,50% 2%,55% 0,60% 2%,65% 0,70% 2%,75% 0,80% 2%,85% 0,90% 2%,95% 0,100% 2%,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%); }
+  .paper strong { font:700 8cqw/.97 Georgia,serif; }
+  .paper span { border-top:1px dashed #546175; padding-top:2.4cqw; font:700 4.1cqw/1.12 "Courier New",monospace; }
+  .tags { display:grid; gap:3cqw; width:83%; }
+  .tag { display:flex; justify-content:space-between; gap:3cqw; align-items:center; background:#f3e8d6; color:#11233a; padding:3.4cqw; font-size:5cqw; font-weight:800; box-shadow:0 .8cqw 3cqw #0008; text-align:left; transform:rotate(-3deg); }
+  .tag:nth-child(even) { transform:rotate(4deg); }
+  .tag em { color:#465970; font-size:3.1cqw; font-style:normal; text-align:right; }
+  .money { width:100%; text-align:left; }
+  .money div { margin:2.7cqw 0; }
+  .money b { font-size:6cqw; font-variant-numeric:tabular-nums; }
+  .meter { display:block; height:2cqw; width:100%; margin-top:.8cqw; background:#7e9bbb45; }
+  .meter i { display:block; height:100%; background:#ffad66; }
+  .money div:first-child i { background:#b1c7e0; }
+  .money div:nth-child(2) i { background:#96e2cf; }
+  .money .unit { float:right; margin-top:.65em; }
+  .screen[data-beat="0"] .money div:nth-of-type(n+2),
+  .screen[data-beat="1"] .money div:nth-of-type(3) { visibility:hidden; }
+  .screen[data-beat="2"] .tam, .screen:not([data-beat="2"]) .adoption { display:none; }
+  .dots { display:grid; grid-template-columns:repeat(10,1fr); width:85%; gap:1.4cqw; margin:4cqw 0; transform:rotate(-5deg); }
+  .dots i { aspect-ratio:1; border-radius:50%; background:#335778; }
+  .dots i:nth-child(-n+10) { background:#ffad66; box-shadow:0 0 12px #ffad6650; }
+  .lanes { display:grid; gap:4cqw; width:88%; margin-top:3cqw; text-align:left; }
+  .lane { position:relative; display:flex; justify-content:space-between; align-items:center; padding:3cqw 2cqw; border-bottom:2px dashed #7188a3; font-size:4cqw; font-weight:700; }
+  .lane b { background:#ffad66; color:#102032; border-radius:30%; padding:.2em .5em; font-size:5cqw; }
+  .lane:nth-child(2) b { background:#96e2cf; }
+  .lane:nth-child(3) b { background:#bacce2; }
+  .in { animation:enter .38s cubic-bezier(.15,.7,.35,1) both; }
+  @keyframes enter { from { translate:0 4cqw; rotate:1deg; } to { translate:0 0; rotate:0deg; } }
+  @keyframes push { from { scale:1.01; } to { scale:1.13; } }
+  @media (prefers-reduced-motion:reduce) { .photo,.in { animation:none; } }
+  .controls { display:grid; grid-template-columns:auto auto auto 1fr; align-items:center; gap:7px; margin:8px 0 7px; }
+  button,select { color:inherit; background:var(--secondary,#e9eef3); border:1px solid var(--border,#c0cfdd); border-radius:6px; min-height:34px; font:inherit; padding:4px 7px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  input[type=range] { width:100%; margin:0; accent-color:#d9772a; }
+  .cuts { display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center; }
+  select { width:100%; min-width:0; font-size:13px; }
+  output { font-size:12px; font-variant-numeric:tabular-nums; }
+  details { margin:8px 0 0; font-size:13px; }
+  summary { cursor:pointer; }
+  details p { margin:.5em 0; }
+  a { color:inherit; }
+</style>
+<main>
+  <div class="screen" aria-label="Vertical storyboard frame">
+    <div class="shot" id="picture"></div>
+    <div class="caption"><b id="caption"></b></div>
+  </div>
+  <div class="controls" aria-label="Playback controls">
+    <button id="previous" type="button" aria-label="Previous shot">Prev</button>
+    <button id="play" type="button">Play</button>
+    <button id="next" type="button" aria-label="Next shot">Next</button>
+    <input id="seek" type="range" min="0" max="108" step=".1" value="0" aria-label="Preview position">
+  </div>
+  <div class="cuts">
+    <select id="cuts" aria-label="Jump to a shot"></select>
+    <output id="clock" aria-label="Preview time"></output>
+  </div>
+  <details><summary>Narration and sources</summary>
+    <p id="spoken"></p>
+    <p><a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm">FY 2025 filing</a> · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">Q3 2026 results</a> · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm">Q3 2026 filing</a> · <a href="https://www.uber.com/gb/en/r/cities/">City directory</a> · <a href="https://www.sec.gov/Archives/edgar/data/1543151/000119312519120759/d647752ds1a.htm">IPO market estimate</a> · <a href="https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf#page=7">Q3 earnings call</a> · <a href="https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Secures-Approximately-87-of-Delivery-Hero-Shares-Following-End-of-Additional-Acceptance-Period/">Delivery Hero status</a></p>
+  </details>
+</main>
+<script>
+const image = "./uber-receipt-prop.png";
+const stages = [
+  { at:0, title:"The receipt", cues:["When you pay for an Uber,","what does Uber actually keep?"], html:`<img class="photo" src="${image}" alt="A hand holds a paper receipt beside a car key"><div class="shade"></div><div class="top in">Where does<br>your <span class="orange">fare</span> go?</div>` },
+  { at:6, title:"The transaction", cues:["Uber finds a driver, quotes a price,","and handles the payment.","The driver earns money for the ride."], html:'<div class="paper in"><strong>Trip receipt</strong><span>RIDER PAYS</span><span>DRIVER EARNS</span><span>UBER EARNS FEES</span></div>' },
+  { at:16, title:"The same job, three ways", cues:["Now swap the passenger for dinner.","Or swap the car for a truck.","Uber is still arranging the job."], html:'<div class="tags in"><div class="tag">Ride <em>Rider → driver</em></div><div class="tag">Delivery <em>Store → courier</em></div><div class="tag">Freight <em>Shipper → carrier</em></div></div>' },
+  { at:26, title:"Follow the money", cues:["In 2025, $193.5 billion was booked.","Uber recorded $52 billion in sales.","After operating costs, $5.6 billion remained."], html:'<div class="money in" aria-label="FY2025 gross bookings 193.5 billion, revenue 52 billion, operating profit 5.6 billion"><span class="small">UBER · FY 2025</span><div><b>$193.5B</b><span class="unit">Booked</span><span class="meter"><i style="width:100%"></i></span></div><div><b>$52.0B</b><span class="unit">Revenue</span><span class="meter"><i style="width:26.87%"></i></span></div><div><b class="orange">$5.6B</b><span class="unit">Operating profit</span><span class="meter"><i style="width:2.89%"></i></span></div></div>' },
+  { at:38, title:"A global business, city by city", cues:["Uber lists more than 15,000 cities and metros,","from the U.S. and Brazil to India and Australia.","The services vary by city."], html:'<div class="in"><div class="large orange">15,000+</div><div class="unit">cities and metro areas</div><div class="small" style="margin-top:3cqw">75+ markets · Sept. 2026</div></div><div class="lanes"><div class="lane">United States <b>01</b></div><div class="lane">Brazil <b>02</b></div><div class="lane">India <b>03</b></div></div>' },
+  { at:48, title:"Who uses it, and how often?", cues:["215 million customers used Uber monthly.","They averaged 6.3 rides or orders each month.","Rides and orders were up 16% year over year."], html:'<div class="in"><div class="large orange">215M</div><div class="unit">monthly active customers</div><div class="large mint" style="margin-top:7cqw">6.3</div><div class="unit">rides or orders each month</div><div class="small" style="margin-top:3cqw">Q3 2026 · trips and orders up 16% YoY</div></div>' },
+  { at:58, title:"How much room is left?", cues:["Uber once sized personal transport at $5.7 trillion,","counting private cars and public transit.","In its top markets, about one in ten people use Uber monthly."], html:'<div class="tam"><div class="large orange">$5.7T</div><div class="unit">Personal transport market</div><div class="small">Uber’s 2019 IPO estimate</div></div><div class="adoption"><div class="small">MONTHLY ADOPTION · TOP 10 MARKETS</div><div class="dots in" aria-label="Ten highlighted dots out of one hundred" role="img" style="margin-inline:auto">'+ '<i></i>'.repeat(100) +'</div><div class="large orange">≈10%</div><div class="small">Uber management estimate · Q3 2026</div></div>' },
+  { at:70, title:"What a rival has to match", cues:["Nearby drivers can mean shorter waits.","More riders can mean steadier work for drivers.","That edge is real. Riders can still compare prices."], html:'<div class="headline in">The edge is<br><span class="orange">local.</span></div><div class="lanes"><div class="lane">More nearby drivers <b>+</b></div><div class="lane">Shorter pickups <b>↓</b></div><div class="lane">More riders <b>+</b></div></div>' },
+  { at:82, title:"Dara’s next test", cues:["Dara Khosrowshahi led the turnaround.","Now his team has to decide where the cash goes."], html:'<div class="paper in"><strong>Dara<br>Khosrowshahi</strong><span>CEO SINCE 2017</span><span>OPERATING PROFIT<br>$5.6B IN 2025</span></div>' },
+  { at:90, title:"Buy back shares or expand?", cues:["Uber bought back $4.3 billion of its shares","in the first nine months of 2026.","It also bid for Delivery Hero, valuing it at $14.8 billion."], html:'<div class="tags in"><div class="tag">$4.3B <em>Uber share buybacks</em></div><div class="tag">$14.8B <em>Delivery Hero offer valuation · pending</em></div></div>' },
+  { at:101, title:"The Buffett question", cues:["Can more trips leave more cash for each share?"], html:`<img class="photo" src="${image}" alt="The paper receipt and car key return for the final shot"><div class="shade"></div><div class="top in">More trips.<br>More <span class="orange">cash?</span></div>` }
+];
+const end = 108;
+const previewTime = 0;
+const byId = id => document.getElementById(id);
+const picture = byId("picture"), caption = byId("caption"), cuts = byId("cuts");
+const clock = byId("clock"), seek = byId("seek"), play = byId("play");
+const previous = byId("previous"), next = byId("next"), spoken = byId("spoken");
+const format = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+stages.forEach((shot,i) => cuts.add(new Option(format(shot.at) + " · " + shot.title, i)));
+let time = previewTime, index = -1, animation = null, start = 0;
+function paint() {
+  const current = stages.findLastIndex(shot => shot.at <= time);
+  const shot = stages[current];
+  if (current !== index) {
+    picture.innerHTML = [0,10].includes(current) ? shot.html : '<div class="hero">'+shot.html+'</div>';
+    spoken.textContent = shot.cues.join(" ");
+    cuts.value = current;
+    previous.disabled = current === 0;
+    next.disabled = current === stages.length - 1;
+    index = current;
+  }
+  const duration = (stages[current + 1]?.at ?? end) - shot.at;
+  const fraction = Math.min(.999, (time - shot.at) / duration);
+  const beat = Math.floor(fraction * shot.cues.length);
+  picture.parentElement.dataset.beat = beat;
+  const line = shot.cues[beat];
+  if (caption.textContent !== line) caption.textContent = line;
+  seek.value = time;
+  clock.value = format(time) + " / " + format(end);
+}
+function pause() {
+  if (animation !== null) cancelAnimationFrame(animation);
+  animation = null;
+  play.textContent = "Play";
+}
+function tick(now) {
+  time = Math.min(end, (now - start) / 1000);
+  paint();
+  if (time >= end) pause();
+  else animation = requestAnimationFrame(tick);
+}
+function jump(newTime) {
+  time = newTime;
+  if (animation !== null) start = performance.now() - time * 1000;
+  paint();
+}
+play.onclick = () => {
+  if (animation !== null) { pause(); return; }
+  if (time >= end) jump(0);
+  start = performance.now() - time * 1000;
+  play.textContent = "Pause";
+  animation = requestAnimationFrame(tick);
+};
+seek.oninput = () => jump(Number(seek.value));
+cuts.onchange = () => jump(stages[Number(cuts.value)].at);
+previous.onclick = () => jump(stages[index - 1].at);
+next.onclick = () => jump(stages[index + 1].at);
+paint();
+</script>
+</html>

@@ -1,0 +1,38 @@
+const fs=require('fs')
+let s=fs.readFileSync('illustrated.cjs','utf8')
+for (let [a,b] of [
+['เข้าใจวิธีทำเงิน','ธุรกิจทำเงินอย่างไร'],
+['หุ้นที่ซื้อ','หุ้นที่บัฟเฟตต์ซื้อ'],
+['Will buyers come back?','Will customers return?'],
+['Customers kept buying See’s chocolates as gifts even as prices rose. That loyalty gave See’s room to raise prices.','See’s could raise prices because loyal customers wanted that familiar box of chocolates for special occasions.'],
+['ลูกค้าจะกลับมาไหม','ขึ้นราคาแล้วลูกค้ายังซื้อไหม'],
+['แม้ราคาจะสูงขึ้น ลูกค้าก็ยังเลือกซื้อ|ช็อกโกแลตของ See’s เป็นของขวัญ|เพราะเชื่อมั่นในแบรนด์','ลูกค้าคุ้นเคยกับการให้ช็อกโกแลต See’s|เป็นของขวัญในวันพิเศษ ถึงราคาจะสูงขึ้น|ก็ยังเลือกซื้อแบรนด์เดิม'],
+['Trust the managers','Who runs the business?'],
+['Rose Blumkin knew how to buy well and sell for less. Buffett bought control and kept her family in charge.','Buffett trusted Rose Blumkin’s honesty and skill at sourcing bargains. He kept her family in charge after the deal.'],
+['ไว้ใจคนบริหารได้ไหม','ผู้บริหารเก่งและซื่อสัตย์ไหม'],
+['โรส บลัมคิน ซื้อสินค้าได้ถูกจึงขายได้ถูก|บัฟเฟตต์เชื่อในฝีมือและความซื่อสัตย์ของเธอ|จึงให้ครอบครัวเธอบริหารร้านต่อหลังซื้อกิจการ','บัฟเฟตต์เชื่อใจโรส บลัมคิน และชื่นชม|ฝีมือในการต่อรองราคาสินค้า หลังซื้อกิจการ|เขาจึงให้ครอบครัวเธอบริหารร้านต่อ'],
+['The market valued PetroChina at $37 billion. Buffett and Munger put its value at $100 billion and bought a stake.','The market valued PetroChina at $37B. Buffett and Munger thought it was worth $100B, so Berkshire bought in.'],
+['บัฟเฟตต์ดูผลกำไรต่อเนื่องหลายปี|กำไรต่อปีเพิ่มจาก 40.3 เป็น 79.3 ล้านดอลลาร์|โดยแทบไม่มีหนี้ในปี 1994','กำไรต่อปีเพิ่มจาก 40.3 ล้านดอลลาร์|เป็น 79.3 ล้านดอลลาร์ในเวลา 8 ปี|โดยปี 1994 บริษัทแทบไม่มีหนี้'],
+['New accounting charges cut reported profit. Buffett checked how much cash was really needed to keep operating.','Buffett looked past accounting charges to ask how much cash owners could keep after replacing worn equipment.'],
+['เงินเหลือถึงเจ้าของเท่าไร','เงินสดเหลือให้เจ้าของเท่าไร'],
+['ค่าใช้จ่ายทางบัญชีเพิ่ม 11.6 ล้านดอลลาร์|บัฟเฟตต์จึงดูว่า หลังหักเงินที่ต้องใช้รักษา|กำลังผลิตแล้ว เจ้าของเหลือเงินสดเท่าไร','ค่าใช้จ่ายทางบัญชีเพิ่ม 11.6 ล้านดอลลาร์|บัฟเฟตต์ดูว่าเมื่อกันเงินไว้เปลี่ยนเครื่องจักร|และเติมทุนหมุนเวียนแล้ว ยังเหลือเงินเท่าไร'],
+['เบิร์กเชียร์จ่ายไม่ถึง 5 ดอลลาร์ต่อกำไร|ปีละ 1 ดอลลาร์ บัฟเฟตต์ยังประเมินด้วยว่า|ธนาคารจะรับความเสียหายจากหนี้เสียได้แค่ไหน','เบิร์กเชียร์จ่ายไม่ถึง 5 ดอลลาร์ต่อกำไร|ปีละ 1 ดอลลาร์ ก่อนซื้อบัฟเฟตต์ประเมิน|ด้วยว่าธนาคารจะรับมือหนี้เสียได้แค่ไหน'],
+['When to buy,\' ,','When to buy,\' ,'],
+['ตอนไหนดี','ตอนไหน'],
+['ราคาหุ้นที่ลดลง','ราคาหุ้นร่วง'],
+['annual dividends\',\'Hold as income grows','dividend multiple\',\'Hold as income grows'],
+['dividend multiple','dividends vs. 1994'],
+['Berkshire kept its shares. The annual dividends it collected grew from $75M in 1994 to $704M in 2022.','Berkshire held on to its Coke shares. Its annual dividend income grew from $75M in 1994 to $704M in 2022.'],
+['เงินปันผลต่อปี\',\'ถือเมื่อรายได้ยังโต','ปันผลเทียบปี 1994\',\'ถือเมื่อปันผลยังเติบโต'],
+['airlines sold','stakes sold'],
+['ขายเมื่ออนาคตเปลี่ยน','ขายเมื่อเหตุผลที่ซื้อเปลี่ยน'],
+['โควิดทำให้บัฟเฟตต์มองว่าความต้องการ|เดินทางทางอากาศอาจเปลี่ยนไป เบิร์กเชียร์|จึงขายหุ้นสายการบินใหญ่ของสหรัฐฯ ทั้ง 4 แห่ง','ช่วงโควิด บัฟเฟตต์ไม่มั่นใจว่าคนจะกลับมา|บินมากเท่าเดิม เบิร์กเชียร์จึงขายหุ้นที่ถือไว้|ในสายการบินใหญ่ของสหรัฐฯ ทั้ง 4 แห่ง'],
+['At $275 billion, the market price matched Buffett and Munger’s new estimate of the company’s value. Berkshire sold.','Berkshire sold when the market valued PetroChina at $275B, close to Buffett and Munger’s updated estimate.'],
+['เมื่อตลาดให้มูลค่าบริษัท 2.75 แสนล้านดอลลาร์|ใกล้เคียงกับที่บัฟเฟตต์และมังเกอร์ประเมินใหม่|เบิร์กเชียร์จึงขายหุ้นทั้งหมด','เบิร์กเชียร์ขายหุ้นทั้งหมดเมื่อตลาดประเมิน|มูลค่าบริษัทที่ 2.75 แสนล้านดอลลาร์|ใกล้เคียงกับที่บัฟเฟตต์และมังเกอร์คำนวณไว้'],
+['th?198+j*118','th?190+j*128'],
+['th?tv:v,cx,y+277','th?tv:v,cx,y+273'],
+['th?tc:cap,cx,y+320','th?tc:cap,cx,y+323'],
+['if(tag)console.log(tag,s,t)','if(tag&&s<51)console.log(tag,s,t)'],
+["console.log('body',s,lines.join('/'))","if(s<40)console.log('body',s,lines.join('/'))"]
+]){if(!s.includes(a)) console.log('missing',a); s=s.replace(a,b)}
+fs.writeFileSync('illustrated.cjs',s)
